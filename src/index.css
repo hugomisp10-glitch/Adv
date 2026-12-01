@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply font-body text-snow min-h-screen; background: radial-gradient(ellipse at top, #1d6b49 0%, #0d2e20 60%, #07180f 100%); background-attachment: fixed; }
+h1,h2,h3 { @apply font-display; }
+@layer components {
+.btn { @apply font-display font-bold rounded-2xl px-6 py-4 text-lg shadow-lg active:scale-95 transition focus-visible:outline focus-visible:outline-4 focus-visible:outline-gold; }
+.btn-gold { @apply btn bg-gold text-pine2 hover:brightness-110; }
+.btn-red { @apply btn bg-xred text-white hover:brightness-110; }
+.btn-ghost { @apply btn bg-white/10 text-snow hover:bg-white/20; }
+.card { @apply bg-snow text-pine2 rounded-3xl p-5 shadow-xl; }
+}
+.flake { position: fixed; top: -10px; color: #fff; pointer-events: none; animation: fall linear infinite; z-index: 0; }
+@keyframes fall { to { transform: translateY(105vh) translateX(30px); } }
+@keyframes pop { 0% { transform: scale(.4) rotate(-12deg); opacity: 0 } 60% { transform: scale(1.2) rotate(6deg) } 100% { transform: scale(1) rotate(0); opacity: 1 } }
+@keyframes twinkle { 50% { opacity: .4; transform: scale(.85) } }
+@keyframes wiggle { 50% { transform: rotate(8deg) } }
+.pop { animation: pop .7s ease-out both; }
+.twinkle { animation: twinkle 2s ease-in-out infinite; }
+.wiggle { animation: wiggle 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .flake, .pop, .twinkle, .wiggle { animation: none !important; } }
